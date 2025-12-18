@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>QUI EST-CE ? FUN</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        }
+        h1 {
+            font-size: 2.5em;
+        }
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .character {
+            padding: 12px;
+            background-color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .character:hover {
+            transform: scale(1.05);
+        }
+        .eliminated {
+            opacity: 0.4;
+            text-decoration: line-through;
+        }
+        button {
+            margin: 8px;
+            padding: 10px 16px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .question {
+            background-color: #6a5acd;
+            color: white;
+        }
+        .guess {
+            background-color: #ff6f61;
+            color: white;
+        }
+        #message {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎲 QUI EST-CE ? (Fun Edition)</h1>
+<p>Pose des questions, élimine… et devine 😈</p>
+
+<div class="characters" id="characters"></div>
+
+<button class="question" onclick="askQuestion()">❓ Poser une question</button>
+<button class="guess" onclick="guess()">🎯 Deviner</button>
+
+<p id="message"></p>
+
+<script>
+    const characters = {
+        "Myriam": { lunettes: true, extravertie: false },
+        "Jana": { lunettes: false, extravertie: true },
+        "Lea A": { lunettes: false, extravertie: false },
+        "Lea G": { lunettes: true, extravertie: true },
+        "Lynn": { lunettes: false, extravertie: true },
+        "Hiba": { lunettes: true, extravertie: false },
+        "Joy": { lunettes: false, extravertie: true },
+        "Tala": { lunettes: false, extravertie: false }
+    };
+
+    const names = Object.keys(characters);
+    const secret = names[Math.floor(Math.random() * names.length)];
+
+    const container = document.getElementById("characters");
+    const message = document.getElementById("message");
+
+    names.forEach(name => {
+        const div = document.createElement("div");
+        div.textContent = name;
+        div.className = "character";
+        div.onclick = () => div.classList.toggle("eliminated");
+        container.appendChild(div);
+    });
+
+    function askQuestion() {
+        const q = prompt(
+            "Choisis une question :\n" +
+            "1 - Porte des lunettes ? 👓\n" +
+            "2 - Est extravertie ? 😄"
+        );
+
+        if (q === "1") {
+            message.textContent = characters[secret].lunettes
+                ? "✅ Oui, elle porte des lunettes 👓"
+                : "❌ Non, pas de lunettes !";
+        } else if (q === "2") {
+            message.textContent = characters[secret].extravertie
+                ? "✅ Oui, très sociable 😄"
+                : "❌ Non, plutôt discrète 😌";
+        } else {
+            message.textContent = "❓ Question invalide";
+        }
+    }
+
+    function guess() {
+        const answer = prompt("Qui est le personnage ? 🎯");
+        if (!answer) return;
+
+        if (answer.toLowerCase() === secret.toLowerCase()) {
+            message.textContent = "🎉 GG !!! C'était bien " + secret + " 😎🔥";
+        } else {
+            message.textContent = "💀 Raté… C'était " + secret + " 😈";
+        }
+    }
+</script>
+
+</body>
+</html>
